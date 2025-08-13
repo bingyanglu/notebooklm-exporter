@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "NotebookLM Notes Exporter",
+  "version": "1.0.0",
+  "description": "Export NotebookLM notes to Markdown, PDF, and TXT formats",
+  "permissions": ["activeTab", "scripting", "downloads"],
+  "host_permissions": ["https://notebooklm.google.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Export NotebookLM Notes"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://notebooklm.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["libs/*.js"],
+      "matches": ["https://notebooklm.google.com/*"]
+    }
+  ]
+}
